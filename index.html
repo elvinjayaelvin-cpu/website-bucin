@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ucapan untuk pacarku❤️</title>
+    <style>
+        :root {
+            --pink-soft: #ffcce7;
+            --pink-bright: #ff4d94;
+            --yellow-cute: #fff5ba;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--pink-soft), var(--white));
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* Animasi Karakter Melayang */
+        .character-float {
+            position: fixed;
+            width: 100px;
+            z-index: 10;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(10deg); }
+        }
+
+        header {
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+            border-bottom: 5px dashed var(--pink-bright);
+        }
+
+        h1 {
+            color: var(--pink-bright);
+            font-size: 2.8rem;
+            text-shadow: 2px 2px var(--yellow-cute);
+            margin-bottom: 10px;
+        }
+
+        /* Galeri Foto */
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding: 40px 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(255, 77, 148, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 220px;
+        }
+
+        .card:hover {
+            transform: scale(1.1) rotate(-3deg);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* Game Area */
+        #game-container, #container {
+            background: white;
+            margin: 40px auto;
+            padding: 40px;
+            border-radius: 40px;
+            max-width: 500px;
+            border: 4px solid var(--pink-soft);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .btn-love, .btn-buka {
+            background: var(--pink-bright);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 8px 15px rgba(255, 77, 148, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-love:hover, .btn-buka:hover {
+            background-color: #ff3385;
+            transform: scale(1.05);
+        }
+
+        /* Halaman Surat (hal2.php) */
+        .container {
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        #halaman-depan {
+            background: white;
+            padding: 50px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(255, 77, 148, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        #halaman-depan h1 {
+            color: #ff4d94;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        #halaman-depan p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        #halaman-surat {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(255, 77, 148, 0.2);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .tanggal-surat {
+            text-align: right;
+            color: #999;
+            font-style: italic;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        #halaman-surat h2 {
+            color: #ff4d94;
+            margin-top: 0;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        .isi-surat {
+            color: #444;
+            line-height: 1.8;
+            font-size: 1rem;
+            height: 350px;
+            overflow-y: auto;
+            padding-right: 15px;
+            border-top: 2px dashed #ffcce0;
+            border-bottom: 2px dashed #ffcce0;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .isi-surat::-webkit-scrollbar { width: 8px; }
+        .isi-surat::-webkit-scrollbar-track { background: #ffe6f0; border-radius: 10px;}
+        .isi-surat::-webkit-scrollbar-thumb { background: #ff4d94; border-radius: 10px;}
+
+        .btn-tutup {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: #f2f2f2;
+            color: #555;
+            border: none;
+            padding: 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-tutup:hover { background-color: #e6e6e6; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            margin-bottom: 40px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Heart animation */
+        .heart {
+            position: fixed;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Hellowwww Sayangggggg, Felicia Laurentia! 🌸</h1>
+        <p>Selamat datang di website cinta ini!</p>
+    </header>
+
+    <section class="gallery">
+        <div class="card">
+            <img src="gb1.png" alt="gb1">
+            <p>Duniaku!🐾</p>
+        </div>
+        <div class="card">
+            <img src="gb2.png" alt="gb2">
+            <p>Cintaku!❤️</p>
+        </div>
+        <div class="card">
+            <img src="gb3.png" alt="gb3">
+            <p>My Favorite Girl!🎨</p>
+        </div>
+        <div class="card">
+            <img src="gb4.png" alt="gb4">
+            <p>Bahagiaku! 🐾</p>
+        </div>
+        <div class="card">
+            <img src="gb5.png" alt="gb5">
+            <p>Sayangku!❤️</p>
+        </div>
+        <div class="card">
+            <img src="gb6.png" alt="gb6">
+            <p>Kekasihku!🎨</p>
+        </div>
+        <div class="card">
+            <img src="gb7.png" alt="gb7">
+            <p>Bumiku!🐲</p>
+        </div>
+        <div class="card">
+            <img src="gb8.png" alt="gb8">
+            <p>Semangatku!🎨</p>
+        </div>
+    </section>
+
+    <main>
+        <section class="gallery">
+            <div id="game-container">
+                <h2>💌 Game Kirim Cinta</h2>
+                <p>Klik sebanyak mungkin tombol di bawah</p>
+                <p>untuk kirim cinta ke hatiku!</p>
+                <h3 id="score" style="transition: 0.2s; color: var(--pink-bright);">Poin Cinta: 0</h3>
+                <button class="btn-love" onclick="playGame()">Kirim Cinta!❤️</button>
+                <div id="message" style="margin-top: 25px; min-height: 30px; font-weight: bold; color: #ff1a75; transition: 0.5s;"></div>
+            </div>
+
+            <div id="container">
+                <h2>Surat Cinta</h2>
+                <p>Klik Tombol Ini untuk baca surat cinta dari aku!</p>
+                <button class="btn-buka" onclick="bukaSurat()">Buka Suratnya 💖</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Halaman Surat (Tersembunyi) -->
+    <div class="container" id="halaman-surat" style="margin-top: 20px;">
+        <div class="tanggal-surat">
+            24 April 2026
+        </div>
+        <h2>Teruntuk Kesayangannya,</h2>
+        <div class="isi-surat">
+            <p>Hellowww Sayanggg,</p>
+            <p>Aku menulis kata-kata ini tepat ketika bayanganmu memenuhi seluruh isi kepalaku. Saat di mana aku tahu, mungkin di seberang sana kamu sedang menghela napas panjang, menatap kosong karena lelah yang menumpuk, atau bahkan sedang diam-diam meragukan betapa berharganya dirimu. Lewat surat ini, aku ingin membisikkan satu hal yang harus selalu kamu ingat setiap kali kamu merasa jatuh, aku selalu ada di sini untukmu. Aku selalu ada di sisimu, merangkulmu dalam setiap doaku, dan memperhatikan setiap langkah tertatihmu dengan mata berkaca-kaca karena bangga. Aku sangat, amat bangga memilikimu.</p>
+            <p>Aku tahu, sayang. Perjalanan yang sedang kamu tempuh belakangan ini sama sekali tidak mudah. Ada kalanya jalan yang kamu tapaki terasa begitu terjal dan menyesakkan. Ekspektasi dari dunia seolah menjadi batu besar yang menghantam pundakmu, dan badai di kepalamu seolah tak mau reda, membuatmu terjaga di malam-malam yang dingin.</p>
+            <p>Tapi kekasihku, tolong lihatlah dirimu sendiri. Lihatlah betapa hebatnya kamu. Setiap tetes peluh yang jatuh, setiap air mata yang mungkin diam-diam kamu usap sendiri saat kamu merasa hancur, dan setiap rasa frustrasi yang kamu tahan-itu semua bukanlah tanda kelemahan. Itu adalah mahkota ketangguhanmu. Itu adalah bukti nyata betapa kuat dan luar biasanya dirimu. Kamu sudah melangkah sejauh ini. Kamu tetap berdiri dan mencoba tersenyum meski dunia berkali-kali mencoba menjatuhkanmu. Percayalah, bagiku itu adalah suatu kebanggaan yang luar biasa.</p>
+            <p>Sayanggg tolong jangan pernah merasa sendirian di dunia yang kadang kejam ini, yaaa?? Saat pundakmu terasa terlalu lelah untuk memikul segalanya sendirian, atau saat semesta terasa begitu tidak adil padamu, larilah kepadaku. Jadikan aku tempatmu pulang. Bagikan semua lukamu, separuh bebanmu, kepadaku.</p>
+            <p>Aku mungkin tidak selalu memiliki tongkat ajaib yang bisa menyihir semua masalahmu hilang dalam sekejap. Tapi aku berjanji, aku punya sepasang lengan yang akan selalu terbuka lebar untuk mendekapmu erat sampai gemetar dan lelah di tubuhmu mereda. Aku punya telinga yang tak akan pernah lelah mendengar segala keluh kesahmu, ocehanmu, dan tangisanmu tanpa sedikit pun menghakimi. Dan aku punya sepasang tangan yang tak akan pernah melepaskan genggamannya dari jemarimu, menyeka setiap air mata yang jatuh membasahi pipimu.</p>
+            <p>Di mataku, kamu adalah sebuah mahakarya yang luar biasa indah. Kamu adalah sosok yang paling menakjubkan dan alasan mengapa aku bisa tersenyum begitu lebar setiap harinya. Cahaya yang kamu pancarkan, semangat pantang menyerahmu, kelembutan hatimu, semua itu menyihirku, menginspirasiku untuk terus menjadi versi terbaik dari diriku. Kesabaranmu dalam menghadapi badai mengajariku arti cinta dan ketahanan yang sesungguhnya.</p>
+            <p>Oleh karena itu sayanggg, kumohonnn jangan terlalu keras pada dirimu sendiri. Jika kamu lelah, rebahkanlah sejenak kepalamu. Ambil napas dalam-dalam. Jika dadamu terasa sesak, menangislah dengan kencang di pelukanku. Hancurlah sejenak jika itu yang kamu butuhkan, aku yang akan memeluk kepinganmu dan mengingatkanmu kembali betapa utuhnya kamu. Kamu berhak merasa lelah. Tapi satu hal yang harus kamu janjikan padaku, setelah badainya reda dan napasmu teratur kembali, jangan pernah menyerah pada mimpi-mimpimu.</p>
+            <p>Masa depan yang sangat indah sedang Tuhan persiapkan untukmu, untuk kita. Mari kita berjalan pelan-pelan, satu langkah kecil demi satu langkah kecil. Kamu tidak harus selalu berlari. Asal kamu melangkah, aku akan selalu setia berjalan di sampingmu. Jangan pernah lupa bahwa kamu sangat hebat, kamu berharga, dan kamu dicintai dengan begitu ugal-ugalan olehku.</p>
+            <p>Tetap semangat, cintaku. Aku mencintaimu lebih dari semua kata yang bisa kutulis di surat ini. Mendukungmu bukan hanya tugasku, tapi letak kebahagiaanku. Aku menyayangimu dari jarak ini, dari hari ini, esok, lusa, dan selamanyaaaa.</p>
+            <br>
+            <p>Dengan seluruh cinta yang kumiliki di dunia ini,<br><strong>Seseorang yang akan selalu menjadi tempatmu pulang.</strong></p>
+        </div>
+        <button class="btn-tutup" onclick="tutupSurat()">Kembali</button>
+    </div>
+
+    <footer>
+        <p>Created with Love by Your Boyfriend Elvin Jaya</p>
+        <p>&copy; 2026 Our Memories</p>
+    </footer>
+
+    <script>
+        // 1. Fungsi Membuat Hujan Hati
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-50px';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            heart.style.opacity = Math.random();
+            
+            document.body.appendChild(heart);
+
+            let position = -50;
+            const fallSpeed = Math.random() * 2 + 2;
+            
+            const fallInterval = setInterval(() => {
+                if (position > window.innerHeight) {
+                    clearInterval(fallInterval);
+                    heart.remove();
+                } else {
+                    position += fallSpeed;
+                    heart.style.top = position + 'px';
+                }
+            }, 16);
+        }
+
+        setInterval(createHeart, 600);
+
+        // 2. Logika Game Romantis
+        let loveScore = 0;
+        const messages = [
+            "Kamu adalah penyermontku!✨",
+            "Senyummu mengalihkan duniaku! 😍",
+            "Beruntungan banget aku dapetin kamu! 🐾",
+            "Cantik bangettt sih kamuuu! 🐲",
+            "Ko bisa kamu seimutt inii? 🎨",
+            "I LOVE YOUU PACAR AKUUU❤️"
+        ];
+
+        function playGame() {
+            loveScore++;
+            const scoreElement = document.getElementById('score');
+            const messageElement = document.getElementById('message');
+            
+            scoreElement.innerText = "Poin Cinta: " + loveScore;
+            scoreElement.style.transform = "scale(1.2)";
+            setTimeout(() => scoreElement.style.transform = "scale(1)", 100);
+
+            if (loveScore % 5 === 0) {
+                const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                messageElement.style.opacity = 0;
+                
+                setTimeout(() => {
+                    messageElement.innerText = randomMsg;
+                    messageElement.style.opacity = 1;
+                }, 200);
+
+                for(let i=0; i<15; i++) {
+                    setTimeout(createHeart, i * 50);
+                }
+            }
+        }
+
+        // 3. Fungsi Buka/Tutup Surat
+        function bukaSurat() {
+            document.getElementById('halaman-surat').style.display = 'block';
+            document.getElementById('container').style.display = 'none';
+            document.getElementById('game-container').style.display = 'none';
+            window.scrollTo({ top: document.getElementById('halaman-surat').offsetTop, behavior: 'smooth' });
+        }
+
+        function tutupSurat() {
+            document.getElementById('halaman-surat').style.display = 'none';
+            document.getElementById('container').style.display = 'block';
+            document.getElementById('game-container').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
